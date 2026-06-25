@@ -95,6 +95,9 @@ Validações (Post-response / Assertions):
   Ao fazer um GET /api/v1/policies/{policyId}, validar que o campo status mudou estritamente para "EXPIRED".
   Validar que, uma vez expirada, qualquer tentativa de PUT para editar essa apólice retorna erro 422 Unprocessable Entity (Regra de negócio: apólice expirada não pode ser editada). 
 
+** Arquivo Swagger - swagger.yaml **
+
+
 
 
 
