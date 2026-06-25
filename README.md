@@ -28,9 +28,35 @@ Com base nessas informações, os cenários foram detalhados da seguinte forma:
   Cenário 1: Fluxo Feliz de Contratação de Seguro Auto (Pessoa Física)
   Objetivo: Garantir que um usuário consegue preencher o formulário e emitir uma apólice de carro com sucesso.
   
-  Passos:
-  Dado que o usuário está na tela de simulação de seguro auto.
-  Quando ele preenche os dados do proponente (PF), os dados do veículo e confirma a proposta.
-  Então o sistema deve exibir a tela de sucesso com o número da apólice gerada e o status "Ativa".
+    Passos:
+    Dado que o usuário está na tela de simulação de seguro auto.
+    Quando ele preenche os dados do proponente (PF), os dados do veículo e confirma a proposta.
+    Então o sistema deve exibir a tela de sucesso com o número da apólice gerada e o status "Ativa".
+
+  Cenário 2: Edição de Apólice Auto com Validação de Campos
+  Objetivo: Validar a alteração do modelo do carro e do chassi diretamente pela interface.
+
+    Passos:
+    Dado que o usuário acessa o detalhe de uma apólice de carro ativa.
+    Quando ele clica em "Editar", altera o modelo do carro, insere um novo chassi válido e salva.
+    Então o sistema deve exibir uma mensagem de "Apólice atualizada com sucesso" e refletir os novos dados na tela de detalhes.
+
+  Cenário 3: Fluxo Feliz de Contratação de Seguro Residencial
+  Objetivo: Garantir que um usuário consegue preencher o formulário e emitir uma apólice residencial com sucesso.
+
+    Passos:
+    Dado que o usuário está na tela de simulação de seguro residencial.
+    Quando ele preenche os dados residenciais e confirma a proposta.
+    Então o sistema deve exibir a tela de sucesso com o número da apólice gerada e o status "Ativa". 
+
+  Cenário 4: Jornada de Expiração da Apólice Residencial
+  Objetivo: Garantir que a interface reflete corretamente o estado de uma apólice vencida/expirada.
+
+   Passos:
+   Dado que o usuário visualiza a listagem de seguros residenciais.
+   Quando uma apólice atinge a data limite de vigência (ou o status é alterado via massa de teste para "Expirada").
+   Então o card/linha da apólice deve exibir a tag "Expirada" (em destaque visual, ex: cor vermelha ou cinza) e o botão de "Editar" deve ficar desabilitado. 
+
+
 
   
