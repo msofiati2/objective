@@ -1,0 +1,238 @@
+openapi: 3.0.3
+info:
+  title: API de Seguros - Serverest Custom Simulação
+  description: API para gerenciamento do ciclo de vida de apólices de seguro de Carro e Residencial.
+  version: 1.0.0
+servers:
+  - url: https://api-gateway-be-qa.mes.sms-digital.cloud/api/v1
+    description: Ambiente de QA
+paths:
+  /policies/auto:
+    post:
+      summary: Cria uma nova apólice de seguro Auto (Pessoa Física)
+      description: Cenário 1 - Envio de uma apólice para a criação de um seguro de carro.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                proponente:
+                  type: object
+                  properties:
+                    nome:
+                      type: string
+                      example: "Ana Silva"
+                    cpf:
+                      type: string
+                      example: "12345678900"
+                    email:
+                      type: string
+                      example: "ana.silva@email.com"
+                veiculo:
+                  type: object
+                  properties:
+                    marca:
+                      type: string
+                      example: "Chevrolet"
+                    modelo:
+                      type: string
+                      example: "Onix Premier 1.0 Turbo"
+                    ano:
+                      type: integer
+                      example: 2024
+                    chassis:
+                      type: string
+                      example: "9BWZZZ99Z9B999999"
+                    placa:
+                      type: string
+                      example: "ABC1D23"
+                policy_type:
+                  type: string
+                  example: "AUTO"
+      responses:
+        '201':
+          description: Created - Apólice criada com sucesso.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    example: "AP-AUTO-2026-XF9"
+                  status:
+                    type: string
+                    example: "ACTIVE"
+                  policy_type:
+                    type: string
+                    example: "HOME"
+
+  /policies/auto/{policyId}:
+    put:
+      summary: Atualiza dados do veículo de uma apólice ativa
+      description: Cenário 2 - Edição dessa apólice criada (alteração do modelo do carro e chassi).
+      parameters:
+        - name: policyId
+          in: path
+          required: true
+          description: ID da apólice a ser editada
+          schema:
+            type: string
+            example: "AP-AUTO-2026-XF9"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                vehicle:
+                  type: object
+                  properties:
+                    model:
+                      type: string
+                      example: "Corolla Cross XRE 2.0"
+                    chassis:
+                      type: string
+                      example: "9BWZZZ99Z9B111111"
+      responses:
+        '200':
+          description: OK - Dados do veículo atualizados com sucesso.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    example: "AP-AUTO-2026-XF9"
+                  vehicle:
+                    type: object
+                    properties:
+                      model:
+                        type: string
+                        example: "Corolla Cross XRE 2.0"
+                      chassis:
+                        type: string
+                        example: "9BWZZZ99Z9B111111"
+        '400':
+          description: Bad Request - Chassi com formato inválido.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Formato do chassi inválido."
+        '422':
+          description: Unprocessable Entity - Apólice expirada não pode ser editada.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Não é possível editar uma apólice com status EXPIRED."
+
+  /policies/home:
+    post:
+      summary: Cria uma nova apólice de seguro Residencial
+      description: Cenário 3 - Envio de uma apólice para a criação de um seguro residencial.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                imovel:
+                  type: object
+                  properties:
+                    cep:
+                      type: string
+                      example: "01310-100"
+                    numero:
+                      type: string
+                      example: "1500"
+                    complemento:
+                      type: string
+                      example: "Apto 42"
+                    tipo:
+                      type: string
+                      example: "APARTAMENTO"
+                coberturas:
+                  type: array
+                  items:
+                    type: string
+                  example: ["INCENDIO", "ROUBO"]
+                policy_type:
+                  type: string
+                  example: "HOME"
+      responses:
+        '201':
+          description: Created - Apólice residencial criada com sucesso.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    example: "AP-HOME-2026-VNC"
+                  status:
+                    type: string
+                    example: "ACTIVE"
+                  policy_type:
+                    type: string
+                    example: "HOME"
+
+  /policies/{policyId}/expire:
+    patch:
+      summary: Força a expiração de uma apólice ativa
+      description: Cenário 4 - Expiração dessa apólice criada.
+      parameters:
+        - name: policyId
+          in: path
+          required: true
+          description: ID da apólice a ser expirada
+          schema:
+            type: string
+            example: "AP-HOME-2026-VNC"
+      responses:
+        '200':
+          description: OK - Status alterado com sucesso.
+        '204':
+          description: No Content - Status alterado com sucesso sem retorno de corpo.
+
+  /policies/{policyId}:
+    get:
+      summary: Consulta os detalhes de uma apólice específica
+      description: Usado no passo intermediário do Cenário 4 da API para validar a mudança de estado.
+      parameters:
+        - name: policyId
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "AP-HOME-2026-VNC"
+      responses:
+        '200':
+          description: OK - Retorna os dados completos da apólice.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    example: "AP-HOME-2026-VNC"
+                  status:
+                    type: string
+                    example: "EXPIRED"
+                  policy_type:
+                    type: string
+                    example: "HOME"
